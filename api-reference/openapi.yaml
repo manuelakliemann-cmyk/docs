@@ -24,7 +24,8 @@ components:
       type: http
       scheme: bearer
       description: >
-        All requests must include a valid API key in the Authorization header.
+       Include an API key in the Authorization header of all requests.
+
         Example: `Authorization: Bearer tf-live-4a8f2c1e9b3d7e6a`
 
   schemas:
@@ -34,21 +35,21 @@ components:
         project_id:
           type: string
           format: uuid
-          description: Unique identifier for the project. Generated automatically.
+          description: The unique identifier for the project.
           example: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
         name:
           type: string
-          description: The name of the project.
+          description: The name of the project. 
           example: "API Documentation Revamp"
         description:
           type: string
           nullable: true
-          description: An optional description of the project.
+          description: The description of the project.
           example: "Rewriting all public-facing API docs for v2."
         created_at:
           type: string
           format: date-time
-          description: Timestamp of when the project was created.
+          description: The project's creation time. 
           example: "2025-05-12T10:30:00.000Z"
 
     Task:
@@ -57,12 +58,12 @@ components:
         task_id:
           type: string
           format: uuid
-          description: Unique identifier for the task. Generated automatically.
+          description: The unique identifier for the task.
           example: "f9e8d7c6-b5a4-3210-fedc-ba9876543210"
         project_id:
           type: string
           format: uuid
-          description: The ID of the project this task belongs to.
+          description: The ID of the project the task belongs to.
           example: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
         title:
           type: string
@@ -71,26 +72,26 @@ components:
         description:
           type: string
           nullable: true
-          description: An optional description of the task.
+          description: The description of the task.
           example: "Draft the overview and getting started sections."
         status:
           type: string
           enum: [pending, in_progress, done]
           description: >
-            The current status of the task.
-            - `pending`: The task has not been started.
-            - `in_progress`: The task is actively being worked on.
-            - `done`: The task has been completed.
+            The current status of the task. All tasks start with `pending` status by default.
+            - `pending`: The task has not started.
+            - `in_progress`: The task is in progress.
+            - `done`: The task is completed.
           example: "pending"
         created_at:
           type: string
           format: date-time
-          description: Timestamp of when the task was created.
+          description: The task's creation time.
           example: "2025-05-12T10:35:00.000Z"
         updated_at:
           type: string
           format: date-time
-          description: Timestamp of the last update to the task.
+          description: The task's last update time.
           example: "2025-05-12T11:00:00.000Z"
 
     TaskList:
@@ -119,7 +120,7 @@ components:
         message:
           type: string
           description: Human-readable explanation of the error.
-          example: "No project found with project_id 'abc123'."
+          example: "No project found with project_id 'abc123'. Check the project_id or create a new project using POST /projects."
 
 paths:
   /projects:
@@ -127,8 +128,7 @@ paths:
       summary: Create a project
       operationId: createProject
       description: >
-        Creates a new project. The `project_id` returned in the response is required
-        to create tasks. You must create a project before creating any tasks.
+        Creates a new project. 
       requestBody:
         required: true
         content:
@@ -140,11 +140,11 @@ paths:
               properties:
                 name:
                   type: string
-                  description: The name of the project. Required.
+                  description: The name of the project.
                   example: "API Documentation Revamp"
                 description:
                   type: string
-                  description: An optional description of the project.
+                  description: The description of the project. Optional.
                   example: "Rewriting all public-facing API docs for v2."
       responses:
         "201":
@@ -166,7 +166,7 @@ paths:
                 $ref: "#/components/schemas/Error"
               example:
                 error: "Bad Request"
-                message: "The 'name' field is required and must be a non-empty string."
+                message: "Enter a valid project_id."
         "401":
           description: Missing or invalid API key.
           content:
@@ -175,15 +175,17 @@ paths:
                 $ref: "#/components/schemas/Error"
               example:
                 error: "Unauthorized"
-                message: "Missing or invalid API key. Provide a valid key in the Authorization header as: Bearer <api_key>"
+                message: "Enter a valid API key in the Authorization header."
 
   /tasks:
     post:
       summary: Create a task
       operationId: createTask
       description: >
-        Creates a new task inside an existing project. Requires a valid `project_id`
-        obtained from `POST /projects`. Tasks are created with a default status of `pending`.
+        Creates a new task inside an existing project.    
+
+
+        *Prerequisite:* You have a valid `project_id` from an existing project. Go to [Create a project](/api-reference/endpoint/create-a-project) to learn more.
       requestBody:
         required: true
         content:
@@ -197,15 +199,15 @@ paths:
                 project_id:
                   type: string
                   format: uuid
-                  description: The ID of the project to add the task to. Required.
+                  description: The ID of the project to add the task to.
                   example: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
                 title:
                   type: string
-                  description: The title of the task. Required.
+                  description: The title of the task.
                   example: "Write introduction page"
                 description:
                   type: string
-                  description: An optional description of the task.
+                  description: The description of the task. Optional.
                   example: "Draft the overview and getting started sections."
       responses:
         "201":
@@ -230,7 +232,7 @@ paths:
                 $ref: "#/components/schemas/Error"
               example:
                 error: "Bad Request"
-                message: "The 'title' field is required and must be a non-empty string."
+                message: "Enter a valid project_id."
         "401":
           description: Missing or invalid API key.
           content:
@@ -239,7 +241,7 @@ paths:
                 $ref: "#/components/schemas/Error"
               example:
                 error: "Unauthorized"
-                message: "Missing or invalid API key. Provide a valid key in the Authorization header as: Bearer <api_key>"
+                message: "Enter a valid API key in the Authorization header."
         "404":
           description: Project not found.
           content:
@@ -248,20 +250,19 @@ paths:
                 $ref: "#/components/schemas/Error"
               example:
                 error: "Not Found"
-                message: "No project found with project_id 'abc123'. Create a project first using POST /projects."
+                message: "No project found with project_id 'abc123'. Check the project_id or create a new project using POST /projects."
 
   /projects/{project_id}/tasks:
     get:
       summary: List tasks in a project
       operationId: listTasks
       description: >
-        Returns all tasks belonging to a specific project. Requires a valid `project_id`.
-        Returns an empty `tasks` array if the project exists but has no tasks yet.
+        Returns a list of all tasks of a project.      
       parameters:
         - name: project_id
           in: path
           required: true
-          description: The ID of the project whose tasks you want to retrieve.
+          description: The ID of the project to retrieve tasks from.
           schema:
             type: string
             format: uuid
@@ -292,7 +293,7 @@ paths:
                 $ref: "#/components/schemas/Error"
               example:
                 error: "Unauthorized"
-                message: "Missing or invalid API key. Provide a valid key in the Authorization header as: Bearer <api_key>"
+                message: "Enter a valid API key in the Authorization header."
         "404":
           description: Project not found.
           content:
@@ -301,21 +302,22 @@ paths:
                 $ref: "#/components/schemas/Error"
               example:
                 error: "Not Found"
-                message: "No project found with project_id 'abc123'."
+                message: "No project found with project_id 'abc123'. Check the project_id or create a new project using POST /projects."
 
   /tasks/{task_id}:
     patch:
       summary: Update a task
       operationId: updateTask
       description: >
-        Updates one or more fields of an existing task. You can update the `status`,
-        `title`, or `description`. At least one field must be provided.
-        Valid status values are: `pending`, `in_progress`, `done`.
+        Updates the `status`,`title`, and/or `description` fields. 
+        
+
+        *Note:* Update at least one field.
       parameters:
         - name: task_id
           in: path
           required: true
-          description: The ID of the task to update.
+          description: The ID of the task to update. 
           schema:
             type: string
             format: uuid
@@ -334,11 +336,11 @@ paths:
                   example: "in_progress"
                 title:
                   type: string
-                  description: A new title for the task.
+                  description: The new title for the task.
                   example: "Write introduction and quickstart pages"
                 description:
                   type: string
-                  description: A new description for the task.
+                  description: The new description for the task.
                   example: "Updated scope to include quickstart."
       responses:
         "200":
@@ -363,7 +365,7 @@ paths:
                 $ref: "#/components/schemas/Error"
               example:
                 error: "Bad Request"
-                message: "Invalid status 'aaaaa'. Allowed values are: pending, in_progress, done."
+                message: "Invalid status: online. Expected one of: pending, in_progress, done."
         "401":
           description: Missing or invalid API key.
           content:
@@ -372,7 +374,7 @@ paths:
                 $ref: "#/components/schemas/Error"
               example:
                 error: "Unauthorized"
-                message: "Missing or invalid API key. Provide a valid key in the Authorization header as: Bearer <api_key>"
+                message: "Enter a valid API key in the Authorization header."
         "404":
           description: Task not found.
           content:
@@ -381,14 +383,13 @@ paths:
                 $ref: "#/components/schemas/Error"
               example:
                 error: "Not Found"
-                message: "No task found with task_id 'abc123'."
+                message: "No task found with task_id 'abc123'. Check the task_id or create a new task using POST /tasks."
 
     delete:
       summary: Delete a task
       operationId: deleteTask
       description: >
-        Permanently deletes a task. This action cannot be undone.
-        Requires a valid `task_id` obtained from `POST /tasks`.
+        Permanently deletes a task. 
       parameters:
         - name: task_id
           in: path
@@ -417,7 +418,7 @@ paths:
                 $ref: "#/components/schemas/Error"
               example:
                 error: "Unauthorized"
-                message: "Missing or invalid API key. Provide a valid key in the Authorization header as: Bearer <api_key>"
+                message: "Enter a valid API key in the Authorization header."
         "404":
           description: Task not found.
           content:
@@ -426,4 +427,4 @@ paths:
                 $ref: "#/components/schemas/Error"
               example:
                 error: "Not Found"
-                message: "No task found with task_id 'abc123'."
+                message: "No task found with task_id 'abc123'. Check the task_id or create a new task using POST /tasks."

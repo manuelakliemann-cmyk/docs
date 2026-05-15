@@ -35,6 +35,12 @@
               "api-reference/endpoint/update-a-task",
               "api-reference/endpoint/delete-a-task"
             ]
+          },
+          {
+            "group": "Documentation process",
+            "pages": [
+              "doc-process"
+            ]
           }
         ]
       }

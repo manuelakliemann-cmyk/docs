@@ -4,27 +4,23 @@ description: 'Learn how to use TaskFlow API to manage your projects and tasks.'
 ---
 
 ## Prerequisites
-
-To follow this guide, ensure you have the following:
-
-* **HTTP Client**: [cURL](https://curl.se/) (built-in for most terminals) or [Postman](https://www.postman.com/).
-* **API Key**: A valid team key. If you are just testing, use our sandbox key below.
-
-## Authentication
-
-All requests to the TaskFlow API must include an `Authorization` header with your Bearer token.
-
-```text Header
-Authorization: Bearer <YOUR_API_KEY>
-```
-
-With the following token you are using a development instance.
-
+Before you begin, ensure you have:
+* An **HTTP Client**: [cURL](https://curl.se/) (built-in for most terminals) or [Postman](https://www.postman.com/).
+* A valid **API Key**. If you are testing, use our sandbox key: 
 ```
 
 Authorization: Bearer tf-live-4a8f2c1e9b3d7e6a
 
 ```
+
+## Authentication
+
+Include an `Authorization` header with your Bearer token for all requests.
+
+```text Header
+Authorization: Bearer <YOUR_API_KEY>
+```
+
 
 ## Base URL
 All API endpoints are relative to this root URL:
@@ -34,8 +30,13 @@ https://test-writechoice.onrender.com/
 ```
 
 ## Make your first request
-Let's verify your credentials by creating a new project. Run the following command in your terminal:
 
+1. Select an API endpoint. See the API reference document for a list of endpoints.  
+2. Use cURL or Postman to make a request.
+
+### Request
+ Run the command below in your terminal to verify your credentials and create your first project:
+ 
 ```bash
 curl --request POST \
   --url https://test-writechoice.onrender.com/projects \
@@ -48,9 +49,30 @@ curl --request POST \
 }
 '
 ```
+The values used above are examples. Change them to match your needs.
 
-Expected Result
-If successful, you will receive a 200 OK response with a JSON containing your project. 
+### Response
 
-Next Steps
-Once you've verified your connection, you're ready to start building.
+```json
+{
+  "project_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "name": "API Documentation Revamp",
+  "description": "Rewriting all public-facing API docs for v2.",
+  "created_at": "2025-05-12T10:30:00.000Z"
+}
+```
+The values used above are examples. Change them to match your needs.
+
+
+### Next Steps
+For additional information, check out:
+
+* [Create a project](/api-reference/endpoint/create-a-project)
+
+* [Create a task](/api-reference/endpoint/create-a-task)
+
+* [List tasks in a project](/api-reference/endpoint/list-tasks-in-a-project)
+
+* [Delete a task](/api-reference/endpoint/delete-a-task)
+
+* [Update a task](/api-reference/endpoint/update-a-task)
