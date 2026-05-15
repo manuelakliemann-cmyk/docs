@@ -1,0 +1,21 @@
+---
+title: 'Documentation Process'
+description: 'How I created this documentation.'
+---
+1. Understanding the template provided by the Mintlify.
+    *Goal*: Understand possible strucuture and format of the documentation. 
+2. Research to define the structure and tone of voice.
+    *Background information about myself*: My primarly contact with API documentation was using internal standards and styles guides from the company I worked. Since I do not think that style applies to this documentation, I choose to use pre-existing API documentation to form my style guide. 
+    *Resources I used*: 
+        **Claude API documentation. https://platform.claude.com/docs/en/api/overview
+        **The Good Docs project templates. https://gitlab.com/tgdp/templates/-/blob/main/api-getting-started/template_api-getting-started.md?ref_type=heads
+3. Use my imagination to fill in the gaps.
+    *I wanted a more complete documentation to mimic what I saw on other products, but there was not enough information for that. So, I had to just create things in my head and make up information.
+4. Ask a software developer that uses API daily for their input on how useful the documentation really is. 
+
+---
+
+X. Testing the API and validating the errors:
+Note the openapi.yaml had misconfigured errors. I manually tested all endpoints for all error messages and fixed the openapi.yaml with help from AI. I validated the new one against my tests and it seems correct now;
+
+Y. Created more examples

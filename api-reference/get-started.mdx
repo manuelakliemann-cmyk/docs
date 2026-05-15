@@ -1,0 +1,56 @@
+---
+title: 'Get started with TaskFlow API'
+description: 'Learn how to use TaskFlow API to manage your projects and tasks.'
+---
+
+## Prerequisites
+
+To follow this guide, ensure you have the following:
+
+* **HTTP Client**: [cURL](https://curl.se/) (built-in for most terminals) or [Postman](https://www.postman.com/).
+* **API Key**: A valid team key. If you are just testing, use our sandbox key below.
+
+## Authentication
+
+All requests to the TaskFlow API must include an `Authorization` header with your Bearer token.
+
+```text Header
+Authorization: Bearer <YOUR_API_KEY>
+```
+
+With the following token you are using a development instance.
+
+```
+
+Authorization: Bearer tf-live-4a8f2c1e9b3d7e6a
+
+```
+
+## Base URL
+All API endpoints are relative to this root URL:
+
+```
+https://test-writechoice.onrender.com/
+```
+
+## Make your first request
+Let's verify your credentials by creating a new project. Run the following command in your terminal:
+
+```bash
+curl --request POST \
+  --url https://test-writechoice.onrender.com/projects \
+  --header 'Authorization: Bearer tf-live-4a8f2c1e9b3d7e6a' \
+  --header 'Content-Type: application/json' \
+  --data '
+{
+  "name": "My first project",
+  "description": "Testing TaskFlow capabilities."
+}
+'
+```
+
+Expected Result
+If successful, you will receive a 200 OK response with a JSON containing your project. 
+
+Next Steps
+Once you've verified your connection, you're ready to start building.
