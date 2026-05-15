@@ -1,0 +1,43 @@
+---
+title: 'Documentation Process'
+description: 'How I created this documentation.'
+---
+
+## My Approach: Before and During
+
+### 1. Learning the Tool
+* **Goal**: Understand how to structure and format pages in Mintlify.
+* **What I did**: Tested the templates and functionalities to understand my possibilities.
+
+### 2. Researching Style and Layout
+Since my previous experience was based on internal company standards that didn't apply here, I researched public APIs to shape the writing style and layout.
+
+**Resources used:**
+* **[Claude API Documentation](https://platform.claude.com/docs/en/api/overview)**
+* **[The Good Docs Project](https://thegooddocsproject.com/)**:
+* **[Google Developer Documentation Style Guide](https://developers.google.com/style)**
+I didn't copy any of them fully, but took inspiration. 
+
+### 3. Filling the Gaps
+The original project files were missing some details needed for a complete user experience. To fix this, I looked at other real-world software products and added the missing context myself.
+
+**What I added:**
+* **Prerequisites**: Listed what tools a user needs before they begin.
+* **Target User**: Built the guide for developers who understand code and are used to API. Because this tool runs purely in the command terminal without a visual dashboard, I kept the text direct and skipped basic introductions to APIs.
+
+### 4. Fixing Technical Errors
+The original setup file (`openapi.yaml`) had errors that broke the automatic documentation features. I manually sent requests to every endpoint to see the real error responses, then used AI to help rewrite and fix the configuration file.
+
+---
+
+## Problems Found
+
+### Broken Error Messages
+While testing, I found this broken error message returned by the server:
+```json
+{
+  "error": "Bad Request",
+  "message": "The 'title' field is required and must be a non-empty string."
+}
+
+Since "'title' field" does not provide a lot of information to the user, I changed it to "project_id".

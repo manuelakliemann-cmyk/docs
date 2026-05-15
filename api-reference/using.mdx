@@ -1,0 +1,155 @@
+---
+title: 'Using the TaskFlow API'
+description: 'Learn how to create and manage projects and tasks.'
+---
+
+This guide provides information on how to use the TaskFlow API to manage your project lifecycle. You will learn how to create a project, add tasks, and track and update their status.
+
+## Prerequisites
+Before you begin, ensure you have:
+* Installed [cURL](https://curl.se/) (built-in for most terminals).
+* A valid **API Key**. If you are testing, use our sandbox key: 
+
+```
+Authorization: Bearer tf-live-4a8f2c1e9b3d7e6a
+```
+
+## 1. Create a Project
+
+Everything in TaskFlow starts with a project. Let's create a *Project* for our Q2 Organization goals.
+
+1. Run the command below to create your project:
+
+```bash
+curl -X POST https://test-writechoice.onrender.com/projects \
+     -H "Authorization: Bearer YOUR_API_KEY" \
+     -H "Content-Type: application/json" \
+     -d '{
+       "name": "Q2 Organization",
+       "description": "Strategic planning and documentation for the second quarter."
+     }'
+```
+*Result:* The API returns a *project_id*.
+
+```JSON
+{
+  "project_id": "b8dd7ac8-59fa-4ea4-bcfa-7b5553f0d5f7",
+  "name": "Q2 Organization",
+  "created_at": "2026-05-15T10:30:00.000Z"
+}
+```
+2. Save your *project_id* for the next steps.
+
+## 2. Create a Sample Task
+Now that your workspace is ready, it is time to create tasks.
+
+1. Copy the command below and paste it to your terminal.
+
+```bash
+curl -X POST https://test-writechoice.onrender.com/tasks \
+     -H "Authorization: Bearer YOUR_API_KEY" \
+     -H "Content-Type: application/json" \
+     -d '{
+       "project_id": "<PROJECT_ID>",
+       "title": "Draft Q2 Strategy Docs",
+       "description": "Create the initial outline for Q2 objectives."
+     }'
+```
+2. Replace *PROJECT_ID* with your project's id.
+3. Run the command.
+  *Result:* The API returns a *task_id*.
+
+```JSON
+{ "task_id":"5eb529cc-80c9-42e8-bc52-638b8e85aa93",
+  "project_id":"b8dd7ac8-59fa-4ea4-bcfa-7b5553f0d5f7",
+  "title":"Draft Q2 Strategy Docs",
+  "description":"Create the initial outline for Q2 objectives.",
+  "status":"pending",
+  "created_at":"2026-05-15T00:45:36.776Z",
+  "updated_at":"2026-05-15T00:45:36.776Z"
+}  
+```
+
+## 3. List Your Project's Tasks
+Check all the tasks added to the *Q2 Organization* project.
+1. Copy the command below and paste it to your terminal.
+```bash
+curl -G https://test-writechoice.onrender.com/projects/<PROJECT_ID>/tasks \
+     -H "Authorization: Bearer YOUR_API_KEY"
+```
+2. Replace *PROJECT_ID* with the *project_id* created in step 1.
+3. Run the command.
+  *Result:* The API displays all the tasks inside the project.
+
+```JSON
+{
+  "project_id":"b8dd7ac8-59fa-4ea4-bcfa-7b5553f0d5f7",
+  "total":1,
+  "tasks":[
+    {
+      "task_id":"5eb529cc-80c9-42e8-bc52-638b8e85aa93",
+      "project_id":"b8dd7ac8-59fa-4ea4-bcfa-7b5553f0d5f7",
+      "title":"Draft Q2 Strategy Docs",
+      "description":"Create the initial outline for Q2 objectives.",
+      "status":"pending",
+      "created_at":"2026-05-15T00:45:36.776Z",
+      "updated_at":"2026-05-15T00:45:36.776Z"
+    }
+  ]
+} 
+```
+
+## 4. Update Task Status
+Update your task status to inform your team that the work started.
+1. Copy the command below and paste it to your terminal.
+
+```bash
+curl -X PATCH https://test-writechoice.onrender.com/tasks/<TASK_ID> \
+     -H "Authorization: Bearer YOUR_API_KEY" \
+     -H "Content-Type: application/json" \
+     -d '{
+       "status": "in_progress"
+     }'
+```
+2. Replace *TASK_ID* with the *task_id* created on step 2.
+3. Run the command.
+  *Result:* The API shows your task with the updated status.
+
+```JSON
+{
+  "project_id":"b8dd7ac8-59fa-4ea4-bcfa-7b5553f0d5f7",
+  "total":1,
+  "tasks":[
+    {
+      "task_id":"5eb529cc-80c9-42e8-bc52-638b8e85aa93",
+      "project_id":"b8dd7ac8-59fa-4ea4-bcfa-7b5553f0d5f7",
+      "title":"Draft Q2 Strategy Docs",
+      "description":"Create the initial outline for Q2 objectives.",
+      "status":"in_progress",
+      "created_at":"2026-05-15T00:45:36.776Z",
+      "updated_at":"2026-05-15T00:56:19.027Z"
+    }
+  ]
+} 
+```
+
+## 5. Verify the Final State
+List the tasks to confirm the status updated. Verifying the response ensures your local state matches the server state.
+
+1. Copy the command below and paste it into your terminal.
+
+```bash
+curl -G https://test-writechoice.onrender.com/projects/<PROJECT_ID>/tasks \
+     -H "Authorization: Bearer YOUR_API_KEY"
+```
+2. Replace *PROJECT_ID* with the *project_id* created on step 1.
+3. Run the command. 
+  *Result:* The status is updated to *in_progress*.
+
+<Card
+  title="API Reference"
+  icon="pen-to-square"
+  href="/api-reference/endpoint"
+> 
+  View all available endpoints and parameters.
+</Card>
